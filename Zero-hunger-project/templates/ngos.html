@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Available Donations - NGO View</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div style="padding:20px;">
+
+<h2 style="text-align:center; color:white; background:rgba(0,0,0,0.7); padding:20px; border-radius:10px;">
+🍲 Available Food Donations
+</h2>
+
+<table border="1" style="width:100%; background:white;">
+<tr>
+<th>ID</th>
+<th>Food</th>
+<th>Quantity</th>
+<th>Location</th>
+<th>Time</th>
+<th>Quality</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+{% for donation in donations %}
+<tr>
+<td>{{ donation['id'] }}</td>
+<td>{{ donation['food'] }}</td>
+<td>{{ donation['quantity'] }}</td>
+<td><a href="/map/{{ donation['location']|urlencode }}" style="color:#ff6a00;">
+    {{ donation['location'] }}</a></td>
+<td>{{ donation['time'] }}</td>
+<td>
+{% if donation['quality'] == 'Best' %}
+<span style="background:#27ae60;color:white;padding:5px 10px;border-radius:5px;">⭐ Best</span>
+{% elif donation['quality'] == 'Good' %}
+<span style="background:#3498db;color:white;padding:5px 10px;border-radius:5px;">👍 Good</span>
+{% else %}
+<span style="background:#f39c12;color:white;padding:5px 10px;border-radius:5px;">✓ Average</span>
+{% endif %}
+</td>
+<td>{{ donation['status'] }}</td>
+<td>
+{% if donation['status'] == 'Available' %}
+<a href="/confirm/{{ donation['id'] }}" 
+   style="background:#3498db;color:white;padding:8px 12px;border-radius:5px;text-decoration:none;">Confirm</a>
+{% elif donation['status'] == 'Confirmed' %}
+<a href="/receive/{{ donation['id'] }}" 
+   style="background:#27ae60;color:white;padding:8px 12px;border-radius:5px;text-decoration:none;">Receive</a>
+{% else %}
+<span style="color:#27ae60;font-weight:bold;">✓ Received</span>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<div style="text-align:center;margin:20px;">
+<a href="/" style="padding:10px 20px;background:#333;color:white;text-decoration:none;border-radius:5px;">Back Home</a>
+</div>
+
+</div>
+
+</body>
+</html>

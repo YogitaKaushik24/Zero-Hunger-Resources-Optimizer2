@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Food | Zero Hunger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            background: #ff7a18;
+            color: white;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">🍽️ Zero Hunger</div>
+        <div class="menu">
+            <a href="/">Home</a>
+            <a href="{{ url_for('coupons') }}">My Coupons</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="card">
+        <h2>🍽️ Donate Food</h2>
+        <p>Hi <strong>{{ name }}</strong>, thank you for helping others ❤️</p>
+        
+        <form method="POST" id="donateForm">
+
+            <!-- FOOD -->
+            <input type="text" name="food" placeholder="What food are you donating? (e.g. Rice, Dal)" required>
+
+            <!-- QUANTITY -->
+            <input type="text" name="quantity" placeholder="Quantity (e.g. 10 People, 5 Kg)" required>
+
+            <!-- LOCATION -->
+            <input type="text" name="location" placeholder="Pickup Address (e.g. Sector 14)" required>
+            
+            <!-- TIME WITH AM/PM -->
+            <div style="text-align: left; margin: 10px 0;">
+                <label style="font-size: 0.9rem; color: #666;">
+                    Pickup Time Available Until ⏰
+                </label>
+
+                <div style="display: flex; gap: 10px;">
+                    <input type="time" id="time" required style="flex:1;">
+                    
+                    <select id="ampm" required>
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                    </select>
+                </div>
+
+                <input type="hidden" name="time" id="finalTime">
+            </div>
+
+            <!-- FOOD CONDITION -->
+            <div style="text-align: left; margin: 10px 0;">
+                <label style="font-size: 0.9rem; color: #666;">
+                    Help Us Understand Your Food 🍱
+                </label>
+
+                <select name="quality" required>
+                    <option value="" disabled selected>Select Food Condition</option>
+                    <option value="Best">Freshly Cooked & Hygienic</option>
+                    <option value="Good">Good & Properly Stored</option>
+                    <option value="Average">Safe to Eat</option>
+                </select>
+
+                <p style="font-size: 12px; color: #999; margin-top: 5px;">
+                    *Final reward will be verified by NGO based on actual food condition
+                </p>
+            </div>
+
+            <!-- SUBMIT -->
+            <button class="btn" type="submit" style="width: 100%; border: none;">
+                Submit Donation
+            </button>
+        </form>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        
+        <!-- LINKS -->
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="{{ url_for('coupons') }}" class="btn" style="background: linear-gradient(45deg,#27ae60,#2ecc71);">
+                View My Coupons
+            </a>
+
+            <a href="/" style="text-decoration: none; color: #666; font-size: 14px; margin-top: 10px;">
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        document.getElementById('donateForm').addEventListener('submit', function() {
+            let time = document.getElementById('time').value;
+            let ampm = document.getElementById('ampm').value;
+
+            document.getElementById('finalTime').value = time + " " + ampm;
+        });
+    </script>
+
+</body>
+</html>
